@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/Non-Code Files/Monogram Logo.png">
+    <title>Trivia</title>
+    <style>
+      button:disabled {
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body style="text-align: center;">
+    <header style="position: sticky; top: 15px; margin: 15px; text-align: right;">
+      <h4 id="total">Total: 0 / 5</h4>
+    </header>
+    <h2>Question 1</h2>
+    <p>Which planet is known as the Red Planet?</p>
+    <button id="venus" onclick="checkAnswer('Venus', 1)">Venus</button>
+    <button id="mars" onclick="checkAnswer('Mars', 1)">Mars</button>
+    <button id="jupiter" onclick="checkAnswer('Jupiter', 1)">Jupiter</button>
+    <button id="damnation" onclick="checkAnswer('Damnation', 1)">Damnation</button>
+    <button id="juipiter" onclick="checkAnswer('Juipiter', 1)">Juipiter</button>
+    <h1 id="resultOne">Please choose an answer.</h1>
+    <hr>
+    <h2>Question 2</h2>
+    <p>What is the largest desert on Earth.</p>
+    <button id="antarctica" onclick="checkAnswer('Antarctica', 2)">Antarctica</button>
+    <button id="kalahari" onclick="checkAnswer('Kalahari', 2)">The Kalahari</button>
+    <button id="sahara" onclick="checkAnswer('Sahara', 2)">The Sahara</button>
+    <button id="deathValley" onclick="checkAnswer('Death Valley', 2)">Death Valley</button>
+    <button id="theArabianDesert" onclick="checkAnswer('The Arabian Desert', 2)">The Arabian Desert</button>
+    <h1 id="resultTwo">Please choose an answer.</h1>
+    <hr>
+    <h2>Question 3</h2>
+    <p>What is &pi; rounded to the first and most significant figure?</p>
+    <button id="noRealAnswer" onclick="checkAnswer('No real answer', 3)">No real answer</button>
+    <button id="pi" onclick="checkAnswer('π', 3)">&#x1D745;</button>
+    <button id="three" onclick="checkAnswer('3', 3)">3</button>
+    <button id="undefined" onclick="checkAnswer('Undefined', 3)">Undefined</button>
+    <button id="threePointOneFour" onclick="checkAnswer('3.14', 3)">3.14</button>
+    <h1 id="resultThree">Please choose an answer.</h1>
+    <hr>
+    <h2>Question 4</h2>
+    <p>If Joe is John and John is Joe, what is what?</p>
+    <button id="johnJoe" onclick="checkAnswer('John, Joe', 4)">John, Joe</button>
+    <button id="joeJohn" onclick="checkAnswer('Joe, John', 4)">Joe, John</button>
+    <button id="allAnswersToTheLeft" onclick="checkAnswer('All answers to the left', 4)">All answers to the left</button>
+    <button id="allAnswersToTheRight" onclick="checkAnswer('All answers to the right', 4)">All answers to the right</button>
+    <button id="rightAnswer" onclick="checkAnswer('Right answer', 4)">Right answer</button>
+    <h1 id="resultFour">Please choose an answer.</h1>
+    <hr>
+    <h2>Question 5</h2>
+    <p>If you pick an answer at random, what is your chance of answering this question correctly?</p>
+    <button id="twentyPercentOne" onclick="checkAnswer('20%', 5)">20%</button>
+    <button id="fortyPercent" onclick="checkAnswer('40%', 5)">40%</button>
+    <button id="twentyPercentTwo" onclick="checkAnswer('20%', 5)">20%</button>
+    <button id="allAnswersToTheLeftQuestionFive" onclick="checkAnswer('All answers to the left', 5)">All answers to the left</button>
+    <button id="noneOfTheAnswersToTheLeft" onclick="checkAnswer('None of the answers to the left', 5)">None of the answers to the left</button>
+    <h1 id="resultFive">Please choose an answer.</h1>
+    <button onclick="document.querySelectorAll('button').forEach(button => {button.disabled = false;}); score = 0; document.getElementById('resultOne').textContent = 'Please choose an answer.'; document.getElementById('resultTwo').textContent = 'Please choose an answer.'; document.getElementById('resultThree').textContent = 'Please choose an answer.'; document.getElementById('resultFour').textContent = 'Please choose an answer.'; document.getElementById('resultFive').textContent = 'Please choose an answer.'; document.getElementById('total').textContent = 'Total: 0 / 5';">Reset</button>
+    <script>
+      let score = 0
+
+      function checkAnswer(answer, questionNumber) {
+        if(questionNumber === 1) {
+          if(answer === "Mars") {
+            document.getElementById("resultOne").textContent = "Correct answer!"
+            score +=1
+          } else {
+            document.getElementById("resultOne").textContent = "Incorrect answer!"
+          }
+
+          document.getElementById("venus").disabled = true;
+          document.getElementById("mars").disabled = true;
+          document.getElementById("jupiter").disabled = true;
+          document.getElementById("damnation").disabled = true;
+          document.getElementById("juipiter").disabled = true;
+        } else if(questionNumber === 2) {
+          if(answer === "Antarctica") {
+            document.getElementById("resultTwo").textContent = "Correct answer!"
+            score +=1
+          } else {
+            document.getElementById("resultTwo").textContent = "Incorrect answer!"
+          }
+          document.getElementById("antarctica").disabled = true;
+          document.getElementById("sahara").disabled = true;
+          document.getElementById("deathValley").disabled = true;
+          document.getElementById("theArabianDesert").disabled = true;
+          document.getElementById("kalahari").disabled = true;
+        } else if(questionNumber === 3) {
+          if(answer === "3") {
+            document.getElementById("resultThree").textContent = "Correct answer!";
+            score +=1
+          } else {
+            document.getElementById("resultThree").textContent = "Incorrect answer!";
+          }
+          document.getElementById("noRealAnswer").disabled = true;
+          document.getElementById("pi").disabled = true;
+          document.getElementById("three").disabled = true;
+          document.getElementById("undefined").disabled = true;
+          document.getElementById("threePointOneFour").disabled = true;
+        } else if(questionNumber === 4) {
+          if(answer === "All answers to the left") {
+            document.getElementById("resultFour").textContent = "Correct answer!";
+            score +=1
+          } else {
+            document.getElementById("resultFour").textContent = "Incorrect answer!";
+          }
+          document.getElementById("johnJoe").disabled = true;
+          document.getElementById("joeJohn").disabled = true;
+          document.getElementById("allAnswersToTheLeft").disabled = true;
+          document.getElementById("allAnswersToTheRight").disabled = true;
+          document.getElementById("rightAnswer").disabled = true;
+        } else if(questionNumber === 5) {
+          if(answer === "All answers to the left") {
+            document.getElementById("resultFive").textContent = "Correct answer!";
+            score +=1
+          } else {
+            document.getElementById("resultFive").textContent = "Incorrect answer!";
+          }
+          document.getElementById("twentyPercentOne").disabled = true;
+          document.getElementById("fortyPercent").disabled = true;
+          document.getElementById("twentyPercentTwo").disabled = true;
+          document.getElementById("allAnswersToTheLeftQuestionFive").disabled = true;
+          document.getElementById("noneOfTheAnswersToTheLeft").disabled = true;
+        }
+
+        document.getElementById("total").textContent = `Total: ${score} / 5`
+      }
+    </script>
+  </body>
+</html>

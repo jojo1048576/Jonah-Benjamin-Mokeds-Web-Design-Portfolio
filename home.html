@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/Non-Code Files/Monogram Logo.png">
+    <title>Web Design Portfolio - Home</title>
+    <style>
+      body {
+        margin: 0;
+        text-align: center;
+        vertical-align: center;
+        font-family: arial, sans-serif;
+        font-size: 2dvw;
+        background-color: #111;
+        color: gainsboro;
+      }
+
+      nav {
+        line-height: 1.15;
+        font-size: 2dvw;
+        margin: 0;
+        position: sticky;
+        top: 0;
+        background-color: #333;
+        border-bottom: 0.25dvw solid dimgray;
+        padding: 1.5dvw;
+        text-align: center;
+        z-index: 1;
+      }
+
+      nav a {
+        margin: 0 1.25dvw;
+        color: gainsboro;
+        text-decoration: none;
+        font-size: 1.5dvw;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 0.25dvw;
+        text-underline-offset: 0.75dvw;
+        text-decoration-color: royalblue
+      }
+
+      h6 {
+        margin-top: 0;
+        line-height: 1dvw;
+      }
+
+      img {
+        width: auto;
+        max-width: 30dvw;
+        height: fit-content;
+        overflow: hidden;
+        object-fit: cover;
+        flex-shrink: 0;
+        border: 0.25dvw solid dimgray;
+        border-radius: 0.25dvw;
+        z-index: 0;
+      }
+
+      #logoImage {
+        border: none;
+      }
+
+      .sectionDivContainer {
+        margin: -0.25dvw 0 0 0;
+        padding: 5dvw 0;
+        width: 100%;
+        height: auto;
+        border-top: 0.25dvw solid dimgray;
+        border-bottom: 0.25dvw solid dimgray;
+      }
+
+      .sectionDivContainer:nth-child(odd) {
+        background-color: #222;
+      }
+
+      .sectionDivContainer:nth-child(even) {
+        background-color: #333;
+      }
+
+      .sectionDiv {
+        position: relative;
+        left: 10dvw;
+        width: 80dvw;
+        display: flex;
+        flex-direction: row;
+        place-items: center;
+        justify-content: space-between;
+        gap: 5dvw;
+      }
+      
+      h4 {
+        margin: 0;
+        text-align: justify;
+      }
+
+      p {
+        text-align: justify;
+        font-size: 1dvw;
+        text-indent: 3dvw;
+      }
+
+      ol {
+        margin-left: 0;
+        padding: 0;
+        list-style-type: none;
+        list-style-position: outside;
+        text-align: left;
+        font-size: 1dvw;
+      }
+
+      ol p {
+        text-indent: 0;
+      }
+
+      footer p {
+        text-align: center;
+        text-indent: 0;
+      }
+
+      button {
+        margin-bottom: 1.25dvw;
+        width: 17.5dvw;
+        height: 2.5dvw;
+        border: 0.25dvw solid dimgray;
+        border-radius: 0.5dvw;
+        background-color: dodgerblue;
+        cursor: pointer;
+        color: gainsboro;
+      }
+
+      button:hover {
+        box-shadow: 0 0 1.5dvw rgb(0, 0, 0);
+      }
+
+      button:active {
+        outline: none;
+        border: 0.25dvw solid royalblue;
+      }
+
+      button a {
+        color: gainsboro;
+        text-decoration: none;
+        font-size: 1dvw;
+      }
+    </style>
+  </head>
+  <body id="body">
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About Me</a>
+      <a href="/contact">Contact Me</a>
+    </nav>
+    <h1>Jonah Benjamin Moked's Web Design Portfolio</h1>
+    <h6>Every Project. All in one place.</h6>
+    <h6>December 2026</h6>
+    <img id="logoImage" src="Non-Code Files/Monogram Logo.png" alt="Portfolio Monogram Logo">
+    <div class="sectionDivContainer">
+      <div class="sectionDiv" id="backgroundInformation">
+        <div>
+          <h4>Background Information:</h4>
+          <p>Hi, My name is Jonah Benjamin Moked. This project was made for my web design class at Greene Middle School, Palo Alto, California. This is my first semester in middle school web design class. Before that, I knew a little bit of python, but other than that, this is my first experience with a full on class. I put my heart and soul into every project, including this portfolio. So please do not make fun of my projects for not being professional enough. Though, constructive criticism is always appreciated. You can submit it through the email form, or use the other contact information provided. Please take your time to look at the description of each project before viewing it, as it will provide some necessary context.</p>
+        </div>
+        <img src="Non-Code Files/Background Information.jpg" alt="Background information Image">
+      </div>
+    </div>
+    <div class="sectionDivContainer">
+      <div class="sectionDiv"">
+        <img src="Non-Code Files/FAQ.jpg" alt="FAQ Image">
+        <div>
+          <h4>FAQ:</h4>
+          <ol>
+            <li>Q1. What is this website about?</li>
+            <p>A1. This website is a portfolio showcasing my web design projects.</p>
+            <li>Q2. What can you find here?</li>
+            <p>A2. You can find all my projects along with information about them.</p>
+            <li>Q3. What is your experience in web design?</li>
+            <p>A3. This is my first semester in middle school web design class.</p>
+            <li>Q4. How long did it take to create this website?</li>
+            <p>A4. I did it in under 10 days, not including the time spent on planning and the projects themselves.</p>
+            <li>Q5. What tools did you use to create this website?</li>
+            <p>A5. I used HTML, CSS, and JS for the code, and vs-code for the text editor. I hosted using Vercel.</p>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <div class="sectionDivContainer">
+      <div class="sectionDiv" id="contactMe">
+        <div>
+          <h4>About the class:</h4>
+          <p>Ms. Arandas's Middle School Web Design Class is a great way for students to learn how to code in HTML, CSS, and JS. Students are constantly tested with projects. There being a total of 11 unique ones. There are also some smaller assignments, called bellwork. These assignments are given to the students at the beginning of most class periods. Students are then expected to complete these on their own before turning them in. The bellwork is used to help teach about new concepts, such as new HTML tags, and new CSS properties. They may also learn by watching EdPuzzles. EdPuzzles are educational videos that ask questions about the subject as you watch them to make sure you are paying attention, and can reinforce the learning. There are also some times where the teacher, Ms. Aranda, will do a demonstration of coding a website, and the students are required to follow along. Often times in the assignments, it will give some starter code, and then the students are required to build on it by adding new features, functionality, and design. These requirements will be put at the end of the corresponding worksheet project document. The teacher will go around helping students on there project and answering questions. Some students that finish early, may do this as well.</p>
+        </div>
+        <img src="Non-Code Files/Me Coding.jpg" alt="Me Coding Image">
+      </div>
+    </div>
+    <footer>
+      <p>Thanks for visiting!</p>
+      <button><a href="#">Back to top</a></button>
+    </footer>
+  </body>
+</html>

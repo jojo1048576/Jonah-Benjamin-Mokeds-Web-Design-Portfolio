@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <link rel="icon" type="image/png" href="/Non-Code Files/Monogram Logo.png">
+    <title>Spooky Styles</title>
+    <style>
+      @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-15px); }
+        100% { transform: translateY(0); }
+      }
+
+      @keyframes rainbow {
+        0% {
+          color: red;
+          animation-timing-function: step-end;
+        }
+
+        16.66% {
+          color: orange;
+          animation-timing-function: step-end;
+        }
+
+        33.33% {
+          color: yellow;
+          animation-timing-function: step-end;
+        }
+
+        50% {
+         color: green;
+        animation-timing-function: step-end;
+        }
+
+        66.66% {
+          color: blue;
+          animation-timing-function: step-end;
+        }
+
+        83.33% {
+          color: indigo;
+          animation-timing-function: step-end;
+        }
+
+        100% {
+          color: violet;
+          animation-timing-function: step-end;
+        }
+      }
+
+      body {
+        background-color: black;
+        text-align: center;
+        font-family: Impact;
+        font-size: 25px;
+      }
+      
+      h1 {
+        color: red;
+        filter: blur(16.4130859375px);
+        animation: float 1s infinite;
+        z-index: 0;
+      }
+
+      h2 {
+        margin-top: -84.375px;
+        letter-spacing: 3.75px;
+        color: orange;
+        filter: blur(9.37890625px);
+        animation: float 1s infinite;
+        z-index: 1;
+      }
+
+      h3 {
+        margin-top: -71.875px;
+        letter-spacing: 6.25px;
+        color: yellow;
+        filter: blur(5.359375px);
+        animation: float 1s infinite;
+        z-index: 2;
+      }
+
+      h4 {
+        margin-top: -62.5px;
+        letter-spacing: 7.5px;
+        color: white;
+        filter: blur(3.0625px);
+        animation: float 1s infinite;
+        z-index: 3;
+      }
+
+      h5 {
+        margin-top: -60px;
+        letter-spacing: 8.75px;
+        color: royalblue;
+        filter: blur(1.75px);
+        animation: float 1s infinite;
+        z-index: 5;
+      }
+
+      h6 {
+        color: white;
+        animation: rainbow 0.33s steps(6) infinite;
+      }
+
+      a {
+        border: 3px solid orangered;
+        border-radius: 6.25px;
+        padding: 2.5px;
+        background-color: red;
+        color: darkred;
+      }
+
+      a:hover {
+        border-color: color-mix(in srgb, orangered 90%, black);
+        background-color: color-mix(in srgb, red 90%, black);
+        color: color-mix(in srgb, daekred 90%, black);
+        box-shadow: 0 0 10px rgb(128, 128, 0);
+      }
+
+      a:active {
+        border-color: color-mix(in srgb, orangered 80%, black);
+        background-color: color-mix(in srgb, red 80%, black);
+        color: color-mix(in srgb, darkred 80%, black);
+        box-shadow: 0 0 10px rgba(128, 128, 0, 0.75);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to the Dark Web</h1>
+    <h2>Welcome to the Dark Web</h2>
+    <h3>Welcome to the Dark Web</h3>
+    <h4>Welcome to the Dark Web</h4>
+    <h5>Welcome to the Dark Web</h5>
+    <div class="container">
+      <h6>Where you can manifest your deepest desires</h6>
+      <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&list=RDdQw4w9WgXcQ&start_radio=1" target="_parent">ENTER</a>
+    </div>
+  </body>
+</html>

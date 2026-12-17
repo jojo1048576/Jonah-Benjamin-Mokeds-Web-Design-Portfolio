@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="/project/My-Favorites-Project/Geometry Dash.png" type="image/png">
+  <title>My First 2-Player Demon</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      padding: 20px;
+    }
+    #openGame {
+      justify-content: center;
+    }
+    #game_container {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      height: 400px;
+    }
+    #center {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+   #game_button {
+      position: absolute;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center">How I Beat a Geometry Dash Demon in Less Than 20 Minutes</h1>
+
+  <br>
+
+  <h2 style="text-align: center">Preface</h2>
+  <p style="text-indent: 40px; text-align: justify">First before i get into how I did it I want to let you know that my friend Martin had beaten this 2-player demon--<strong>Kororinpa</strong>--with his friend and he had told me about it when I asked if he had beaten any demons.</p>
+
+  <br>
+
+  <h2 style="text-align: center">The Completion</h2>
+  <p style="text-indent: 40px; text-align: justify">While I was at my friend Martin's house, Martin's friend was playing this 2-player demon--as mentioned above--trying to beat it on his own. So I wanted to joinin on the funand decided to play it too. In  just a few seconds  I passed the beginning. then I did a practice run and it took me like 30 attempts or something. After that I played the level some more and got an 83% or so death. I figured I should probably practice the ending. So after I beat the  ending like twice in a row. I went back to the actual level. and my first attempt to the drop which is at about 20%, <u><em>I beat it</em></u>. Officially <mark>marking</mark> it as my fastest and crasiest completion of a demon in Geometry Dash.</p>
+
+  <br>
+  <hr>
+  <br>
+
+  <h2 style="text-align: center">Level Showcase</h2>
+  <div style="text-align: center;">
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/mHb53M12VQc?si=WmtUJAsXHL4-3WNW" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+
+  <br>
+  <br>
+  <hr>
+  <br>
+
+  <h2 style="text-align: center">Other</h2>
+  <div id="center">
+    <button id="openRickRoll">Click me!</button>
+  </div>
+
+  <br>
+  <br>
+  <hr>
+  <br>
+
+  <h2 style="text-align: center">Games:</h2>
+  <h4 style="text-align: center">Fake Geometry Dash Copy*</h4>
+  <div id="center">
+    <button id="openGame">Open Fake Geometry Dash</button>
+  </div>
+  
+  <h4 style="text-align: center">Button Game**</h4>
+  <div id="game_container">
+    <button id="game_button">Click me 10 times fast</button>
+  </div>
+
+  <script>
+    const gamePage = `
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+    <base href="https://rawcdn.githack.com/genizy/google-class/main/gdlite/">
+    <title>Geometry Dash</title>
+    <link rel="icon" type="image/png" href="${window.location.origin}/project/My-Favorites-Project/Geometry Dash.png">
+    <meta name="description" content="Play Geometry Dash Lite Online">
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        html,
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+          background: linear-gradient(to bottom, #007bff 92%, #ffffff 92%);
+        }
+
+        #gameContainer,
+        canvas {
+            width: 100vw;
+            height: 92vh;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        #loader {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(#000, #0066ff);
+        }
+
+        .logo {
+            max-width: 90vw;
+            max-height: 70vh;
+        }
+
+        .progress {
+            position: absolute;
+            bottom: 15%;
+            width: min(436px, 90vw);
+            height: 25px;
+            display: none;
+        }
+
+        .progress img {
+            position: absolute;
+            width: 100%;
+        }
+
+        .progress .full {
+            transform-origin: left center;
+        }
+
+        .spinner {
+            position: absolute;
+            width: 48px;
+            height: 48px;
+            border: 7px solid rgba(255, 255, 255, 0.3);
+            border-left-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+    </head>
+<body>
+    <div id="gameContainer"></div>
+
+    <div id="loader">
+        <img class="logo" src="image/loading.png?v=1" alt="Loading">
+        <div class="spinner"></div>
+        <div class="progress">
+            <img src="image/process_bar_back.png" alt="">
+            <img class="full" src="image/process_bar_front.png" alt="">
+        </div>
+    </div>
+
+    <script src="Build/UnityLoader.js"><\/script>
+    <script>
+        var gameInstance = UnityLoader.instantiate(
+            "gameContainer",
+            "Build/GeometryDashLite.json",
+            { onProgress: UnityProgress }
+        );
+
+        function UnityProgress(instance, progress) {
+            if (!instance.Module) {
+                return;
+            }
+
+            var loader = document.getElementById("loader");
+            var progressBox = document.querySelector(".progress");
+            var progressBar = document.querySelector(".progress .full");
+            var spinner = document.querySelector(".spinner");
+
+            progressBox.style.display = "block";
+            spinner.style.display = "none";
+            progressBar.style.transform = "scaleX(" + progress + ")";
+
+            if (progress >= 1) {
+                setTimeout(function () {
+                    loader.style.display = "none";
+                }, 2000);
+            }
+        }
+    <\/script>
+</body>
+<footer>
+  <p>Code found on <a href="https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/preview?pru=AAABoIIlIXc*5-AA5yDsEdYsZqGVkVMaEQ&tab=t.0" target="_blank">the UGS.</a></p>
+</footer>
+</html>
+`;
+
+function openGame() {
+    const gameWindow = window.open("", "_blank");
+
+    if (!gameWindow) {
+        alert("The game window was blocked. Please allow pop-ups and try again.");
+        return;
+    }
+
+    gameWindow.document.open();
+    gameWindow.document.write(gamePage);
+    gameWindow.document.close();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const button = document.getElementById("openGame");
+
+    if (button) {
+        button.addEventListener("click", openGame);
+    }
+});
+    let click_count = 0;
+    let start_time = null;
+    const button = document.getElementById("game_button");
+    const baseTop = 0;
+
+    button.addEventListener("click", function() {
+        if (click_count === 0) {
+            start_time = performance.now();
+        }
+        click_count++;
+        if (click_count < 10) {
+            let currentTop = baseTop + (click_count * 40);
+            button.style.top = currentTop + "px";
+        } else {
+            let end_time = performance.now();
+            let total_time = ((end_time - start_time) / 1000).toFixed(2);
+            button.style.top = baseTop + "px";
+            click_count = 0;
+            alert("Finished! Your time: " + total_time + " seconds.");
+        }
+    });
+const Page = `
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/dQw4w9WgXcQ?si=-tdw9z5mwkYTUA0N&autoplay=1&mute=1&playsinline=1" title="YouTube video player" frameborder="0" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+`;
+
+function openRickRoll() {
+    const Window = window.open("", "_blank");
+
+    if (!Window) {
+        alert("The game window was blocked. Please allow pop-ups and try again.");
+        return;
+    }
+
+    Window.document.open();
+    Window.document.write(Page);
+    Window.document.close();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    const openButton = document.getElementById("openRickRoll");
+
+    if (openButton) {
+        openButton.addEventListener("click", openRickRoll);
+    }
+});
+  </script>
+</body>
+<footer>
+<p style="font-size: 12px">*Not my game found it online. Click on the button for more information.</p>
+<p style="font-size: 12px">**With help from Cayden Rinsky</p>
+</footer>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="icon" type="image/png" href="/Non-Code Files/Monogram Logo.png">
+        <title>Jonah's Tasty Recipes - Chicken Lemon Cream Pasta</title>
+        <style>
+            body {
+                background-color: rgb(255 245 217);
+                text-align: center;
+                font-family: Arial, sans-serif;
+                font-size: 1.5dvmin;
+            }
+
+            .container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                width: 100dvmin;
+                min-height: 100vh;
+                margin: auto;
+            }
+
+            h1 {
+                color: darkorange;
+            }
+
+            button {
+                padding: 1vmin;
+                background-color: rgb(255, 255, 175);
+                border: 0.33dvmin solid brown;
+                border-radius: 0.75dvmin;
+                color: darkorange;
+                cursor: pointer;
+            }
+
+            button:hover {
+                background-color: rgb(255, 255, 188);
+                border-color: chocolate;
+            }
+
+            button:active {
+                background-color: rgb(255, 255, 200);
+                border-color: sienna;
+            }
+
+            .recipe {
+                width: 100dvmin;
+                margin: 2dvmin;
+                background-color: white;
+                border: 0.75dvmin solid lightyellow;
+                border-radius: 3.75dvmin;
+                box-shadow: 0 0 5dvmin rgba(0, 0, 0, 0.1);
+            }
+
+            ul {
+                width: fit-content;
+                margin-inline: auto;
+                padding-left: 0;
+                list-style-position: inside;
+                text-align: left;
+            }
+
+            .steps {
+                position: relative;
+                display: flex;
+                margin: auto;
+                align-items: center;
+                justify-content: center;
+                flex-direction: row;
+                flex-wrap: wrap;
+                width: 40dvmin;
+                gap: 2dvmin;
+            }
+
+            img {
+                width: 10vmin;
+                height: 10dvmin;
+                object-fit: cover;
+                border: 0.5dvmin solid darkorange;
+                border-radius: 2.5dvmin;
+                box-shadow: 0 0 2.5dvmin rgba(0, 0, 0, 0.1);
+                overflow: hidden;
+            }
+
+            img:hover {
+                border-color: chocolate;
+                transform: scale(1.1);
+                cursor: pointer;
+            }
+
+            img:active {
+                border-color: sienna;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h1>How to Make Chicken Lemon Cream Pasta</h1>
+            <button onclick="window.open('https://www.youtube.com/watch?v=nSfKHraLLCE', '_blank')">Click here to go to a youtube tutorial</button>
+            <div class="recipe">
+                <h3>Ingredients</h3>
+                <ul>
+                    <li>Olive oil</li>
+                    <li>1 pound boneless chicken breast, cut into small cubes or stir-fry pieces</li>
+                    <li>Oregano</li>
+                    <li>Thyme</li>
+                    <li>12 oz noodles</li>
+                    <li>1.5 cups heavy cream</li>
+                    <li>2-3 lemons (zest and juice of 1.5 lemons), plus more lemon slices or juice for serving</li>
+                    <li>Kosher salt, to taste</li>
+                    <li>Lots of fresh ground black pepper</li>
+                    <li>1 package pre-cut cauliflower</li>
+                    <li>1 cup (roughly) frozen peas</li>
+                </ul>
+                <h3>Steps</h3>
+                <p>Click each picture to see what is happening in it.</p>
+                <div class="steps">
+                    <img src="Step One.webp" alt="Step One.webp" onclick="showStep(1)">
+                    <img src="Step Two.webp" alt="Step Two.webp" onclick="showStep(2)">
+                    <img src="Step Three.webp" alt="Step Three.webp" onclick="showStep(3)">
+                    <img src="Step Four.webp" alt="Step Four.webp" onclick="showStep(4)">
+                    <img src="Step Five.webp" alt="Step Five.webp" onclick="showStep(5)">
+                    <img src="Step Six.webp" alt="Step Six.webp" onclick="showStep(6)">
+                    <img src="Step Seven.webp" alt="Step Seven.webp" onclick="showStep(7)">
+                    <img src="Step Eight.webp" alt="Step Eight.webp" onclick="showStep(8)">
+                    <img src="Step Nine.webp" alt="Step Nine.webp" onclick="showStep(9)">
+                </div>
+                <h2 id="instruction">Click a picture to begin!</h2>
+            </div>
+        </div>
+        <script>
+            function showStep(step) {
+                document.getElementById("instruction").textContent =
+                    (step === 1) ? ("Step 1: Set 1 cup of frozen peas out to thaw.") :
+                    (step === 2) ? ("Step 2: Cook the chicken in olive oil over medium-high heat. Season with salt, pepper, oregano, and thyme. Set aside.") :
+                    (step === 3) ? ("Step 3: Put the cauliflower in a large bowl with a bit of water so it is ready to be microwaved.") :
+                    (step === 4) ? ("Step 4: Bring a large pot of salted water to a boil. Add the noodles and stir to separate. Cook following the package directions until tender; do not overcook. Drain, then return to the cooking pot.") :
+                    (step === 5) ? ("Step 5: While the noodles are cooking, cover and steam the cauliflower in the microwave for 3-5 minutes, and warm the peas if needed.") :
+                    (step === 6) ? ("Step 6: While the noodles are cooking, combine the lemon zest, cream, salt, and pepper in a small saucepan. Cook over medium heat for 2 minutes, or until the cream comes to a boil.") :
+                    (step === 7) ? ("Step 7: Pour the cream mixture over the drained noodles and add about 3 or more tablespoons of lemon juice. Stir to coat. Cook over medium heat, stirring, until all the liquid is absorbed, about 1 to 2 minutes. Season with additional pepper or lemon juice, to taste.") :
+                    (step === 8) ? ("Step 8: Add the chicken, cauliflower, and peas to the pasta.") :
+                    ("Step 9: Serve with sliced lemons and/or extra lemon juice.");
+            }
+        </script>
+    </body>
+</html>

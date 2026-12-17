@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="/Non-Code Files/Monogram Logo.png">
+    <title>Web Design Portfolio - Projects</title>
+    <style>
+      body {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        vertical-align: center;
+        font-family: arial, sans-serif;
+        font-size: 2dvw;
+        background-color: #111;
+        color: gainsboro;
+      }
+
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+
+      nav {
+        line-height: 1.15;
+        font-size: 2dvw;
+        margin: 0;
+        position: sticky;
+        top: 0;
+        background-color: #333;
+        border-bottom: 0.25dvw solid dimgray;
+        padding: 1.5dvw;
+        text-align: center;
+        z-index: 1;
+      }
+
+      nav a {
+        margin: 0 1.25dvw;
+        color: gainsboro;
+        text-decoration: none;
+        font-size: 1.5dvw;
+      }
+
+      nav a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 0.25dvw;
+        text-underline-offset: 0.75dvw;
+        text-decoration-color: royalblue
+      }
+
+      #projectsContainer {
+        margin: 4dvw;
+        display: flex;
+        place-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 2.5dvw;
+      }
+
+      .projectIconDiv {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 20dvw;
+        height: 25dvw;
+        border: 0.25dvw solid dimgray;
+        border-radius: 0.5dvw;
+        box-shadow: 0 0 1dvw rgba(0, 0, 0, 0.5);
+      }
+
+      .projectIconDiv:hover {
+        box-shadow: 0 0 1.5dvw rgb(0, 0, 0);
+        cursor: pointer;
+      }
+
+      .projectIconDiv:active {
+        box-shadow: 0 0 2.5dvw rgb(0, 0, 0);
+        border: 0.25dvw solid royalblue;
+        transform: scale(0.99);
+        z-index: 0;
+      }
+
+      .projectIconDiv:focus-visible {
+        box-shadow: 0 0 2.5dvw rgb(0, 0, 0);
+        border: 0.25dvw solid royalblue;
+        transform: scale(0.99);
+      }
+
+      .projectIconDiv img {
+        height: 100%;
+        width: 100%;
+        object-fit: cover;
+        overflow: hidden;
+        border-radius: 0.25dvw 0.25dvw 0 0;
+      }
+
+      .projectTitleDiv {
+        height: 4.75dvw;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #333;
+        border-top: 0.25dvw solid dimgray;
+        object-fit: cover;
+        overflow: hidden;
+        border-radius: 0 0 0.25dvw 0.25dvw;
+      }
+
+      h6 {
+        padding: 0.125dvw;
+        font-size: 1.25dvw;
+      }
+
+      dialog[open] {
+        margin: auto;
+        padding: 1.25dvw;
+        position: fixed;
+        inset: 0;
+        display: grid;
+        grid-template-columns: 35.5dvw minmax(0, 1fr) auto;
+        align-content: start;
+        width: 60dvw;
+        height: fit-content;
+        outline: none;
+        border: 0.25dvw solid dimgray;
+        border-radius: 1.25dvw;
+        background-color: #111;
+        color: gainsboro;
+        overflow-x: hidden;
+      }
+
+      dialog::backdrop {
+        background-color: rgba(0, 0, 0, 0.75);
+      }
+
+      dialog form button {
+        position: sticky;
+        right: 0;
+        top: 0;
+        transform: translate(1.5dvw, -1.5dvw);
+        background: transparent;
+        border: none;
+        color: gainsboro;
+        font-size: 2.5dvw;
+      }
+
+      button:hover {
+        cursor: pointer;
+      }
+
+      dialog img {
+        height: 35dvw;
+        width: 35dvw;
+        object-fit: cover;
+        overflow: hidden;
+        border: 0.25dvw solid dimgray;
+        border-radius: 0.25dvw;
+      }
+
+      dialog div p {
+        margin: 0.75dvw;
+        font-size: 1.5dvw;
+        text-align: left;
+      }
+
+      dialog div ol{
+        padding-left: 1.25dvw;
+        list-style-position: inside;
+        font-size: 1.5dvw;
+        text-align: left;
+      }
+
+      dialog div ol li {
+        margin: 1.25dvw 0;
+      }
+
+      dialog div:has(ol) h3 {
+        position: relative;
+        left: 0.625dvw;
+      }
+
+      dialog div:not(:has(ol)) {
+        grid-column: 1 / -1;
+      }
+
+      dialog div:not(:has(ol)) p {
+        margin: 2.5dvw 0 0;
+        text-align: justify;
+      }
+
+      span {
+        display: inline-block;
+        width: 3dvw;
+        height: 0;
+      }
+
+      dialog > button {
+        margin-top: 0.75dvw;
+        width: 17.5dvw;
+        height: 2.5dvw;
+        grid-column: 1 / -1;
+        justify-self: right;
+        border: 0.25dvw solid dimgray;
+        border-radius: 0.5dvw;
+        background-color: dodgerblue;
+        font-size: 1.5dvw;
+        color: gainsboro;
+      }
+
+      dialog > button:hover {
+        box-shadow: 0 0 1.5dvw rgb(0, 0, 0);
+      }
+
+      dialog > button:active {
+        outline: none;
+        border: 0.25dvw solid royalblue;
+      }
+
+      .kevinImage {
+        background-color: lavender;
+      }
+
+      h1 {
+        width: 44dvw;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/home">Home</a>
+      <a href="/projects">Projects</a>
+      <a href="/about">About Me</a>
+      <a href="/contact">Contact Me</a>
+    </nav>
+    <div id="projectsContainer">
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="document.querySelector('dialog').showModal();">
+        <img src="Non-Code Files/Gratitude Garden.png" alt="Gratitude Garden Image">
+        <div class="projectTitleDiv">
+          <h6>Gratitude Garden</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/Gratitude Garden.png" alt="Gratitude Garden Image">
+        <div>
+          <h3>Gratitude Garden</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to make a clean nav bar</li>
+            <li>How to use smooth scroll</li>
+            <li>How to use links that scroll</li>
+            <li>How to make a z layout</li>
+            <li>How to use scroll-margin</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>The gratitude garden project is a project where we were assigned to make a website with a nav bar that successfully scrolls a website. This website should have at least the following sections, if not more, each with a link in the nav bar: Home, My Gratitude, Someone I appreciate, My Thankfulness Quote, My Kindness, and My Gratitude Picture Gallery</p>
+        </div>
+        <button onclick="window.open('/project/Gratitude-Garden', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/Turkey Roasting Guide.png" alt="Turkey Roasting Guide Image">
+        <div class="projectTitleDiv">
+          <h6>Turkey Roasting Guide</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/Turkey Roasting Guide.png" alt="Turkey Roasting Guide Image">
+        <div>
+          <h3>Turkey Roasting Guide</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to round the table corners</li>
+            <li>How to style table borders</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>We were merely tasked to create a website with a simple title an image and a table that had some data. The data was provided for the assignment. We also had to style it with css appropriately, in a similar level to a diagram given by the teacher.</p>
+        </div>
+        <button onclick="window.open('/project/Turkey-Roasting-Guide', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/Trivia Game.png" alt="Trivia Game Image">
+        <div class="projectTitleDiv">
+          <h6>Trivia Game</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/Trivia Game.png" alt="Trivia Game Image">
+        <div>
+          <h3>Trivia Game</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to make a working score</li>
+            <li>how to disable buttons</li>
+            <li>How to make a reset button</li>
+            <li>How to make good trivia questions</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>This project was started in a demonstration by the teacher. She, in front of the the class, showed us howw to make one question. We were then requirred to add 2 or more more questions. Students had to come up with their own questions, answer choices, and write the JS to function for the questions.</p>
+        </div>
+        <button onclick="window.open('/project/Trivia-Game', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/Recipe Webpage.png" alt="Recipe Webpage Image">
+        <div class="projectTitleDiv">
+          <h6>Recipe Webpage</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/Recipe Webpage.png" alt="Recipe Webpage Image">
+        <div>
+          <h3>Recipe Webpage</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to make fake-buttons</li>
+            <li>How to make post on youtube</li>
+            <li>How to make a yellow palette</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>In this project students were provided with base code to make a website that shows a recipe for Mango Lassi, but students could choose their own recipe instead. They also were provided with the simple JS to make clicking on the images change the text.</p>
+        </div>
+        <button onclick="window.open('/project/Recipe-Webpage/', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img class="kevinImage" src="project/Kevins-Birthday/Kevin.webp" alt="Kevin's Birthday Image">
+        <div class="projectTitleDiv">
+          <h6>Kevin's Birthday</h6>
+        </div>
+      </div>
+      <dialog>
+        <img class="kevinImage" src="project/Kevins-Birthday/Kevin.webp" alt="Kevin's Birthday Image">
+        <div>
+          <h3>Kevin's Birthday</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to incorporate gifs</li>
+            <li>How to make active sizing</li>
+            <li>How to fix sizing</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>This was a small project where students were required to make a birthday website for a character or person of choice. In the website, we had to make three "gifts", which were images that would change into gifs when hovered over. We had to put text, and style it with css minimally.</p>
+        </div>
+        <button onclick="window.open('/project/Kevins-Birthday/', '_blank')">Launch</button>
+      </dialog>
+      <h1>Projects</h1>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/Lighthouse Island Bistro.png" alt="Lighthouse Island Bistro Image">
+        <div class="projectTitleDiv">
+          <h6>Lighthouse Island Bistro</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/Lighthouse Island Bistro.png" alt="Lighthouse Island Bistro Image">
+        <div>
+          <h3>Lighthouse Island Bistro</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to create multiple pages</li>
+            <li>How to connect said pages</li>
+            <li>How to make a redirecting index</li>
+            <li>How to make a table</li>
+            <li>How to style a table</li>
+            <li>How to make a nav</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>In this project, students had to create a website with at least 2 pages. We had to connect these pages with a nav, and one of these pages had to be a home page. We had to incorporate at least one table and appropriate styling.</p>
+        </div>
+        <button onclick="window.open('/project/Lighthouse-Island-Bistro/', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/Haunted House Tour Online Escape Room.png" alt="Haunted House Tour Online Escape Room Image">
+        <div class="projectTitleDiv">
+          <h6>Haunted House Tour Online Escape Room</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/Haunted House Tour Online Escape Room.png" alt="Haunted House Tour Online Escape Room Image">
+        <div>
+          <h3>Haunted House Tour Online Escape Room</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to use a font file</li>
+            <li>How to use google fonts</li>
+            <li>How to add audio</li>
+            <li>How to make function loops</li>
+            <li>How to make a popup virus</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>This project was very open to interpretation. We just had to make a Halloween or fall themed website. This had to include animations styling and 3 buttons that changed something on the page in some way. One option was a haunted house tour, which is what I did.</p>
+        </div>
+        <button onclick="window.open('/project/Haunted-House-Project/', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/Spooky Styles Webpage.png" alt="Spooky Styles Webpage Image">
+        <div class="projectTitleDiv">
+          <h6>Spooky Styles Webpage</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/Spooky Styles Webpage.png" alt="Spooky Styles Webpage Image">
+        <div>
+          <h3>Spooky Styles Webpage</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to use CSS keyframe</li>
+            <li>How to make multilayered text</li>
+            <li>How to open a youtube video</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>This project didn't have much guidlines. The only that were included, was incorporate most of some css features that were shown by the teacher in a document, and review the others.</p>
+        </div>
+        <button onclick="window.open('/project/Spooky-Styles', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/My Favorites Project.png" alt="My Favorites Project Image">
+        <div class="projectTitleDiv">
+          <h6>My Favorites Project</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/My Favorites Project.png" alt="My Favorites Project Image">
+        <div>
+          <h3>My Favorites Project</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to use display: flex</li>
+            <li>How to use box-shadow</li>
+            <li>How to make a header bar</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>This project required us to use the display flex to create a page with 8 cards arranged in 2 rows of 4. We had to have a title an image and, 2 describing sentences below.</p>
+        </div>
+        <button onclick="window.open('/project/My-Favorites-Project/', '_blank')">Launch</button>
+      </dialog>
+      <div class="projectIconDiv" role="button" tabindex="0" onclick="this.nextElementSibling.showModal();">
+        <img src="Non-Code Files/How I Beat My First Two Player Demon Article Webpage.png" alt="How I Beat My First Two Player Demon Article Webpage Image">
+        <div class="projectTitleDiv">
+          <h6>How I Beat My First Two Player Demon Article Webpage</h6>
+        </div>
+      </div>
+      <dialog>
+        <img src="Non-Code Files/How I Beat My First Two Player Demon Article Webpage.png" alt="How I Beat My First Two Player Demon Article Webpage Image">
+        <div>
+          <h3>How I Beat My First Two Player Demon Article Webpage</h3>
+          <p><strong>What I learned:</strong><br>In this project I learned:</p>
+          <ol>
+            <li>How to open a tag</li>
+            <li>How to close a tag</li>
+            <li>How to code in HTML</li>
+            <li>How to use a few tags</li>
+          </ol>
+        </div>
+        <form method="dialog">
+          <button>&times;</button>
+        </form>
+        <div>
+          <p><strong>About the Project:</strong><br><span></span>This was our first project so all we had to do was put together a website with a few specific tags and a youtube video embed.</p>
+        </div>
+        <button onclick="window.open('/project/My-First-2-Player-Demon', '_blank')">Launch</button>
+      </dialog>
+    </div>
+    <script>
+      document.querySelectorAll("dialog").forEach((dialog) => {
+        dialog.addEventListener("click", (event) => {
+          const rect = dialog.getBoundingClientRect();
+          const outside =
+            event.clientX < rect.left ||
+            event.clientX >= rect.right ||
+            event.clientY < rect.top ||
+            event.clientY >= rect.bottom;
+
+          if (outside) {
+            dialog.close();
+          }
+        });
+      });
+
+      document.querySelectorAll(".projectIconDiv").forEach((card) => {
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" && !event.repeat) {
+            event.preventDefault();
+            card.click();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
